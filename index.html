@@ -80,29 +80,51 @@ h1{font-size:11.5vw;margin:16px 0 10px}
 footer{gap:18px}
 }
 .hero{background-color:#0b1f3a}
+#environment{background:#f1eee4}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:3rem}
+.people p{margin:6px 0}
+article a{font-weight:bold;font-size:15px}
+@media(max-width:1100px){nav{gap:18px}}
+@media(max-width:650px){.people{grid-template-columns:1fr;gap:28px}}
 </style></head>
 <body id="top">
 <header><a class="brand" href="#top">High Pointe Farm</a>
 <button id="menu" aria-controls="links" aria-expanded="false">Menu ☰</button>
-<nav id="links"><a href="#home">The farm</a><a href="#care">Horse care</a><a href="#fees">Boarding</a><a href="#trainer-policy">Trainers</a><a class="btn" href="#contact">Schedule a visit</a></nav></header>
+<nav id="links"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#team">Team</a><a href="#environment">Facilities</a><a href="#fees">Rates</a><a class="btn" href="#contact">Contact</a></nav></header>
 <main>
-<section class="hero">
+<section class="hero" id="home">
 <small>Maple Plain, Minnesota</small>
 <h1>High Pointe Farm</h1>
 <p>Eventing, Dressage &amp; Hunter Jumper</p>
-<div class="row"><a class="btn" href="#fees">Explore boarding</a><a href="#contact">Schedule a visit ↗</a></div>
+<div class="row"><a class="btn" href="#services">Explore boarding</a><a href="#contact">Schedule a visit ↗</a></div>
 </section>
-<section id="home">
-<div class="split"><div><small>The farm</small><h2>At home in the barn</h2></div>
+<section id="services">
+<small>Services</small>
+<h2>Boarding, lessons &amp; training</h2>
+<div class="grid">
+<article><h3>Full-service boarding</h3><p>Daily stall care, hay, grain, turnout and seasonal blanketing are included, along with access to our riding facilities.</p><a href="#fees">See board and fees ↓</a></article>
+<article><h3>Riding lessons</h3><p>Tell us about your riding experience, what you’d like to learn and whether you have a horse of your own. We’ll discuss current lesson options with you.</p><a href="#contact">Ask about lessons ↗</a></article>
+<article><h3>Independent trainers</h3><p>Keep working with a trainer you know, with prior farm approval. If you’re looking for a new coach, we can introduce you to local trainers.</p><a href="#trainer-policy">View trainer requirements ↓</a></article>
+</div></section>
+<section id="about" class="dark">
+<div class="split"><div><small>About High Pointe Farm</small><h2>At home in the barn</h2></div>
 <div id="ideal-boarders"><p>On a Minnesota winter morning, you can walk straight from your horse’s stall into the heated arena. In summer, take your ride outside to the cross-country field or the nearby Baker Park horse trails.</p>
 <p>Our 22-stall barn in Maple Plain welcomes junior competitors, adult amateurs and first-time horse owners. We especially love seeing young riders find their confidence around horses.</p></div></div>
-<div class="grid" id="environment">
+</section>
+<section id="team">
+<small>Our team</small><h2>Meet Katie and Anne</h2>
+<div class="people">
+<article><h3>Katie Nelson</h3><p>Owner</p><a href="tel:+16127518861">612-751-8861</a></article>
+<article><h3>Anne Geyer</h3><p>Barn Manager</p><a href="tel:+19523787436">952-378-7436</a></article>
+</div></section>
+<section id="environment"><small>Facilities</small><h2>Where we ride</h2>
+<div class="grid">
 <article><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M3 25L12 10 30 3 48 10 57 25 M8 20V54H52V20 M18 54V29H42V54 M18 29L42 54 M42 29L18 54 M26 14H34V22H26Z"/></svg><h3>The barn</h3><p>Heated barn with 10 × 12 ft stalls, a large tack room, on-site laundry and an indoor wash stall with hot and cold water.</p></article>
 <article><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M9 54V8H15V54 M45 54V8H51V54 M15 22H45V26H15Z M15 38H45V42H15Z M3 54H57 M21 22L25 26 M33 22L37 26 M21 38L25 42 M33 38L37 42"/></svg><h3>Riding spaces</h3><p>A 70 × 120 ft heated indoor arena connects to the barn. Outside, ride in the 100 × 200 ft arena or on our four-acre cross-country field.</p></article>
 <article><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M2 35Q20 18 58 40 M32 30Q46 20 58 24 M18 25A11 11 0 1 1 40 23 M4 40L56 48 M4 47L56 55 M10 36V54 M30 39V57 M50 42V59"/></svg><h3>Pasture & turnout</h3><p>Six acres of pasture turnout. We offer private, semi-private and herd turnout and consider how horses get along when choosing groups.</p></article>
 </div></section>
 <section class="split dark" id="fees">
-<div><small>Boarding</small><h2>Full-service board</h2><div class="price">$1,500 per month</div><p>Board includes daily care and use of all riding facilities.</p><a class="btn" href="#contact">Ask about availability</a></div>
+<div><small>Boarding &amp; rates</small><h2>Full-service board</h2><div class="price">$1,500 per month</div><p>Board includes daily care and use of all riding facilities.</p><a class="btn" href="#contact">Ask about availability</a></div>
 <div><details open id="care"><summary>Daily horse care</summary>
 <ul><li>Stall cleaning and daily wellness checks</li><li>Premium hay, twice-daily grain and supplements you provide</li><li>Daily turnout when weather permits</li><li>Blanketing, boots, fly masks and seasonal care</li><li>Updates on your horse and coordination with your vet and farrier as needed</li></ul></details>
 <details id="trainer-policy"><summary>Working with a trainer</summary><p>You’re welcome to bring your own trainer with prior farm approval. Trainers must provide proof of liability insurance, sign our trainer agreement and follow barn safety standards.</p><p>Looking for a trainer? We can introduce you to local eventing, dressage and hunter/jumper trainers.</p></details>
