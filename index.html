@@ -9,677 +9,119 @@
     content="High Pointe Farm is a 22-stall boarding farm in Maple Plain, Minnesota serving eventing, dressage, and hunter/jumper riders with thoughtful horse care, quality facilities, and a welcoming riding community."
   />
   <style>
-    :root{
-      --navy:#0B1F3A;
-      --gold:#D6A83A;
-      --cream:#F6F1E6;
-      --ink:#1F2937;
-      --muted:#5B6470;
-      --line:#D9D9D9;
-      --max:1120px;
-      --radius:14px;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      background:#faf9f6;
-      color:var(--ink);
-      font-family:var(--sans);
-      line-height:1.65;
-    }
-
-    .container{
-      width:min(var(--max), calc(100% - 40px));
-      margin:0 auto;
-    }
-
-    .site-header{
-      position:sticky;
-      top:0;
-      z-index:100;
-      background:rgba(250,249,246,.96);
-      backdrop-filter:blur(10px);
-      border-bottom:1px solid rgba(0,0,0,.06);
-    }
-
-    .header-inner{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:20px;
-      padding:14px 0;
-    }
-
-    .brand{
-      text-decoration:none;
-      color:var(--navy);
-      font-family:var(--serif);
-      font-size:.96rem;
-      font-weight:700;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      white-space:nowrap;
-    }
-
-    .nav{
-      display:flex;
-      gap:18px;
-      align-items:center;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-    }
-
-    .nav a{
-      text-decoration:none;
-      color:var(--navy);
-      font-size:.95rem;
-      font-weight:600;
-    }
-
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:12px 18px;
-      border-radius:999px;
-      text-decoration:none;
-      font-weight:700;
-      border:1px solid var(--gold);
-      background:var(--gold);
-      color:#0d1624;
-      cursor:pointer;
-      font:inherit;
-    }
-
-    .btn.btn-ghost{
-      background:transparent;
-      color:var(--navy);
-      border-color:rgba(11,31,58,.18);
-    }
-
-    .btn.btn-small{
-      padding:9px 14px;
-      font-size:.92rem;
-    }
-
-    .hero{
-      background:linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
-      padding:48px 0 56px;
-      text-align:center;
-    }
-
-    .hero-logo{
-      width:min(760px, 100%);
-      height:auto;
-      display:block;
-      margin:0 auto 16px;
-    }
-
-    .hero-kicker{
-      margin:0;
-      font-family:var(--serif);
-      font-size:1.08rem;
-      color:var(--navy);
-    }
-
-    .gold-rule{
-      width:180px;
-      height:2px;
-      margin:12px auto;
-      background:linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .hero-disciplines{
-      margin:0;
-      color:var(--muted);
-      font-family:var(--serif);
-      text-transform:uppercase;
-      letter-spacing:.08em;
-      font-size:.92rem;
-    }
-
-    .hero-location{
-      margin:6px 0 18px;
-      color:var(--muted);
-    }
-
-    .hero-actions{
-      display:flex;
-      justify-content:center;
-      gap:12px;
-      flex-wrap:wrap;
-    }
-
-    .section{
-      padding:72px 0;
-    }
-
-    .section-cream{
-      background:var(--cream);
-    }
-
-    .section-head{
-      max-width:900px;
-      margin:0 auto 26px;
-      text-align:center;
-    }
-
-    .section-head h2{
-      margin:0 0 14px;
-      color:var(--navy);
-      font-family:var(--serif);
-      font-size:clamp(2rem, 4vw, 3rem);
-      line-height:1.15;
-    }
-
-    .section-head p{
-      margin:0 0 12px;
-      font-size:1.08rem;
-      color:var(--ink);
-    }
-
-    .section-head .muted{
-      color:var(--muted);
-    }
-
-    .feature-grid,
-    .two-col,
-    .contact-grid,
-    .form-grid{
-      display:grid;
-      gap:16px;
-    }
-
-    .feature-grid{
-      grid-template-columns:repeat(4, minmax(0,1fr));
-      margin-top:20px;
-    }
-
-    .two-col{
-      grid-template-columns:repeat(2, minmax(0,1fr));
-    }
-
-    .contact-grid{
-      grid-template-columns:repeat(3, minmax(0,1fr));
-      margin-bottom:24px;
-    }
-
-    .card,
-    .contact-card,
-    .form{
-      border-radius:var(--radius);
-      padding:20px;
-      background:#fff;
-      border:1px solid var(--line);
-    }
-
-    .feature{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:18px;
-    }
-
-    .feature-title,
-    .card h3{
-      margin:0 0 10px;
-      font-family:var(--serif);
-      font-size:1.45rem;
-      line-height:1.2;
-      color:var(--navy);
-    }
-
-    .feature-sub,
-    .card p{
-      color:var(--ink);
-      font-size:1rem;
-    }
-
-    ul{
-      margin:0;
-      padding-left:20px;
-    }
-
-    li{
-      margin:8px 0;
-    }
-
-    .pill-grid{
-      display:grid;
-      grid-template-columns:repeat(4, minmax(0,1fr));
-      gap:10px;
-      margin-top:10px;
-    }
-
-    .pill{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:999px;
-      padding:11px 14px;
-      text-align:center;
-      font-weight:600;
-    }
-
-    .section-cream .pill{
-      background:rgba(255,255,255,.75);
-    }
-
-    .ideal-copy{
-      margin-top:16px !important;
-      text-align:left;
-      max-width:none !important;
-    }
-
-    .price{
-      font-size:1.18rem !important;
-      font-weight:700;
-    }
-
-    .label{
-      font-size:.82rem;
-      text-transform:uppercase;
-      letter-spacing:.08em;
-      color:var(--muted);
-      font-weight:700;
-      margin-bottom:6px;
-    }
-
-    .value{
-      font-weight:700;
-      color:var(--navy);
-      text-decoration:none;
-    }
-
-    .form{
-      max-width:none;
-      margin:0;
-    }
-
-    .form-grid{
-      grid-template-columns:repeat(2, minmax(0,1fr));
-    }
-
-    .form label{
-      display:grid;
-      gap:8px;
-      font-weight:600;
-    }
-
-    .span-2{
-      grid-column:span 2;
-    }
-
-    input, select, textarea{
-      width:100%;
-      border:1px solid var(--line);
-      border-radius:10px;
-      padding:12px 12px;
-      font:inherit;
-      background:#fff;
-    }
-
-    .map-card{
-      height:100%;
-    }
-
-    .map-embed{
-      margin-top:16px;
-      border-radius:14px;
-      overflow:hidden;
-      border:1px solid var(--line);
-      background:#fff;
-    }
-
-    .map-embed iframe{
-      width:100%;
-      height:320px;
-      border:0;
-      display:block;
-    }
-
-    .footer{
-      background:#08162B;
-      color:rgba(255,255,255,.88);
-      padding:28px 0 18px;
-    }
-
-    .footer-inner{
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-start;
-      gap:20px;
-      padding-bottom:12px;
-      border-bottom:1px solid rgba(255,255,255,.14);
-    }
-
-    .footer-name{
-      font-family:var(--serif);
-      font-weight:700;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-    }
-
-    .footer-sub{
-      margin-top:4px;
-      color:rgba(255,255,255,.72);
-    }
-
-    .footer-links{
-      display:flex;
-      gap:14px;
-      flex-wrap:wrap;
-    }
-
-    .footer-links a{
-      color:rgba(255,255,255,.84);
-      text-decoration:none;
-    }
-
-    .footer-bottom{
-      padding-top:12px;
-      color:rgba(255,255,255,.66);
-      font-size:.92rem;
-    }
-
-    @media (max-width: 980px){
-      .feature-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
-      .two-col,
-      .pill-grid,
-      .contact-grid,
-      .form-grid{grid-template-columns:1fr}
-      .span-2{grid-column:auto}
-    }
-
-    @media (max-width: 760px){
-      .header-inner{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-
-      .nav{
-        gap:12px;
-      }
-
-      .feature-title,
-      .card h3{
-        font-size:1.3rem;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">High Pointe Farm</a>
-      <nav class="nav">
-        <a href="#home">Home</a>
-        <a href="#care">Horse Care</a>
-        <a href="#environment">Riding Environment</a>
-        <a href="#ideal-boarders">Who Feels at Home Here</a>
-        <a href="#fees">Boarding</a>
-        <a class="btn btn-small" href="#contact">Schedule a Visit</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <img class="hero-logo" src="assets/high-pointe-farm-logo.png" alt="High Pointe Farm logo">
-
-        <p class="hero-kicker">A place where horses thrive and riders feel at home</p>
-        <div class="gold-rule"></div>
-        <p class="hero-disciplines">Eventing • Dressage • Hunter/Jumper</p>
-        <p class="hero-location">Maple Plain, Minnesota</p>
-
-        <div class="hero-actions">
-          <a class="btn" href="#contact">Schedule a Visit</a>
-          <a class="btn btn-ghost" href="#fees">Boarding Details</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="home">
-      <div class="container">
-        <div class="section-head">
-          <h2>A welcoming farm built around thoughtful care</h2>
-          <p>
-            High Pointe Farm is a 22-stall boarding farm in Maple Plain, Minnesota, serving eventing, dressage, and hunter/jumper riders who care deeply about their horses and the experience of riding.
-          </p>
-          <p>
-            We offer dependable daily care, quality facilities, and a relaxed, friendly barn environment where riders of all ages and experience levels feel comfortable, supported, and excited to spend time with their horses.
-          </p>
-          <p>
-            We are especially passionate about introducing young riders to the sport and helping the next generation discover the joy of horses.
-          </p>
-          <p class="muted">
-            From competitive junior riders and adult amateurs to those new to horse ownership, High Pointe Farm is a place where both horses and riders can truly settle in and enjoy the day-to-day experience of barn life.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <div class="feature">
-            <div class="feature-title">Thoughtfully Designed Barn</div>
-            <div class="feature-sub">22-stall heated barn • 10×12 stalls • large tack room • on-site laundry • indoor wash stall with hot and cold water</div>
-          </div>
-
-          <div class="feature">
-            <div class="feature-title">Year-Round Riding Comfort</div>
-            <div class="feature-sub">70×120 heated indoor arena directly connected to the heated barn • 100×200 outdoor arena</div>
-          </div>
-
-          <div class="feature">
-            <div class="feature-title">Eventing &amp; Conditioning Space</div>
-            <div class="feature-sub">4-acre cross-country field • close access to Baker Park horse trails</div>
-          </div>
-
-          <div class="feature">
-            <div class="feature-title">Turnout Designed for Horse Welfare</div>
-            <div class="feature-sub">Private, semi-private, and herd turnout thoughtfully managed for horse compatibility and safety</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-cream" id="care">
-      <div class="container">
-        <div class="section-head">
-          <h2>Care you can feel good about</h2>
-          <p>
-            Horses at High Pointe Farm receive consistent, attentive daily care designed to support their health, comfort, and performance. We focus on routines that keep horses settled, happy, and well cared for while keeping owners informed and confident in their horse’s wellbeing.
-          </p>
-        </div>
-
-        <div class="two-col">
-          <div class="card">
-            <h3>Daily Care Includes</h3>
-            <ul>
-              <li>Twice-daily grain feeding</li>
-              <li>Premium hay program</li>
-              <li>Supplements administered as provided</li>
-              <li>Blanketing, fly masks, boots, and seasonal care</li>
-              <li>Daily turnout (weather permitting)</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Ongoing Oversight</h3>
-            <ul>
-              <li>Daily wellness checks</li>
-              <li>Thoughtful observation and communication</li>
-              <li>Coordination with veterinarian and farrier when needed</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="environment">
-      <div class="container">
-        <div class="section-head">
-          <h2>A farm designed for everyday riding</h2>
-          <p>
-            Whether you are riding daily, preparing for shows, or simply enjoying time with your horse, the farm is designed to make that experience easy and enjoyable year-round.
-          </p>
-        </div>
-
-        <div class="two-col">
-          <div class="card">
-            <h3>Riding Spaces</h3>
-            <ul>
-              <li>Heated 70 x 120 indoor arena connected directly to the barn</li>
-              <li>100 x 200 outdoor arena</li>
-              <li>4-acre cross-country field</li>
-              <li>Close access to Baker Park horse trails</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Barn &amp; Amenities</h3>
-            <ul>
-              <li>Heated 22-stall barn</li>
-              <li>10 x 12 stalls</li>
-              <li>Large tack room</li>
-              <li>Indoor wash stall with hot and cold water</li>
-              <li>On-site laundry</li>
-              <li>Trailer parking</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:16px;">
-          <h3>Turnout</h3>
-          <div class="pill-grid">
-            <div class="pill">Private turnout</div>
-            <div class="pill">Semi-private turnout</div>
-            <div class="pill">Herd turnout</div>
-            <div class="pill">6 acres of pasture turnout</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-cream" id="ideal-boarders">
-      <div class="container">
-        <div class="section-head">
-          <h2>Who feels at home here</h2>
-          <p>
-            High Pointe Farm is home to riders who value good horse care, a positive barn culture, and the simple enjoyment of being around horses.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="pill-grid">
-            <div class="pill">Competitive junior riders</div>
-            <div class="pill">Adult amateur riders</div>
-            <div class="pill">Riders new to horse ownership</div>
-            <div class="pill">Families introducing young riders to the sport</div>
-          </div>
-
-          <p class="ideal-copy">
-            We welcome riders working with trainers in eventing, dressage, and hunter/jumper disciplines.
-          </p>
-
-          <p class="ideal-copy">
-            One of our favorite parts of the farm is helping young riders grow—not just as riders, but in confidence, responsibility, and love for the sport.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="trainer-policy">
-      <div class="container">
-        <div class="section-head">
-          <h2>Bring the trainer who works best for you</h2>
-          <p>Boarders are welcome to work with the trainer who best fits their goals, with prior farm approval.</p>
-        </div>
-
-        <div class="two-col">
-          <div class="card">
-            <h3>Trainer Requirements</h3>
-            <ul>
-              <li>Provide proof of liability insurance</li>
-              <li>Sign a farm trainer agreement</li>
-              <li>Follow barn safety standards</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Preferred Connections</h3>
-            <p>
-              We also maintain relationships with respected trainers across eventing, dressage, and hunter/jumper disciplines and are happy to make introductions if helpful.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-cream" id="fees">
-      <div class="container">
-        <div class="section-head">
-          <h2>Boarding at High Pointe Farm</h2>
-          <p class="price">Full Service Board — $1,500/month</p>
-          <p>Board includes full daily care and access to all riding facilities.</p>
-        </div>
-
-        <div class="two-col">
-          <div class="card">
-            <h3>Included</h3>
-            <ul>
-              <li>Stall cleaning and daily care</li>
-              <li>Hay and grain program</li>
-              <li>Supplement administration</li>
-              <li>Turnout and blanketing</li>
-              <li>Arena and facility use</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Additional Services</h3>
-            <ul>
-              <li>Lesson arena fee — $10</li>
-              <li>Haul-in fee — $30</li>
-              <li>Body clipping — $150</li>
-              <li>Holding for vet/farrier — $25</li>
-              <li>Trailer parking — $10/month</li>
-              <li>Tack cleaning — $35</li>
-              <li>Day stall — $40</li>
-              <li>Overnight stall — $50</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-cream" id="contact">
-      <div class="container">
-        <div class="section-head">
-          <h2>Schedule a visit</h2>
-          <p>We would love to show you the farm and learn more about you and your horse.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-card">
-            <div class="label">Address</div>
-            <div class="value">4650 Maple Street, Maple Plain, MN 55359</div>
-          </div>
-          <div class="contact-card">
-            <div class="label">Owner</div>
-            <a class="value" href="tel:+16127518861">Katie Nelson • 612-751-8861</a>
-          </div>
-          <div class="contact-card">
-            <div class="label">Barn Manager</div>
-            <a class="value" href="tel:+19523787436">Anne Geyer • 952-378-7436</a>
-          </div>
-        </div>
-
-        <div class="two-col">
-          <form class="form" name="boarding-inquiry" method="POST" data-netlify="true">
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f1;color:#18382f;font:16px/1.6 Arial,sans-serif}
+a{color:inherit;text-underline-offset:5px}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+header,footer{padding:19px 6%}
+header a,footer a,.btn{text-decoration:none}
+.brand,h1,h2,h3,.price{font:normal clamp(40px,4.5vw,78px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:0}
+.brand{font-size:clamp(24px,2.3vw,42px)}
+nav,header,footer,.btn{font-size:14px}
+nav a:hover,footer a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:26px;padding:15px 24px;background:#18382f;color:white;border:none;border-radius:3px;cursor:pointer;font-weight:bold}
+.btn:after{content:'↗';font:20px/1 Arial}
+.btn:hover{background:#385948}
+.hero{background:linear-gradient(90deg,#091b15aa,transparent 78%),url(meadow.webp) 74% center/cover;color:#fffdf5;padding:8vw 7%;min-height:44vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+small{display:flex;align-items:center;gap:15px;text-transform:uppercase;letter-spacing:.18em;font:bold 11px/1.5 Arial;color:#806133}
+small:before{content:'';width:40px;height:1px;background:currentColor}
+.hero small,.dark small{color:#f3d8a2}
+h1{font-size:8vw;margin:26px 0 12px}
+.hero p{font:italic clamp(22px,2.2vw,44px) Georgia;margin:0 0 42px}
+.hero .btn,.dark .btn{background:#f6e7c6;color:#18382f}
+.hero .btn:hover,.dark .btn:hover{background:white}
+.hero .btn:after{content:'↓'}
+section{padding:7vw 8%;scroll-margin-top:12px}
+.split,.grid,.form-grid{display:grid;grid-template-columns:42% 1fr;gap:8%}
+h2{margin:22px 0}
+h3,.price{font-size:32px}
+p{max-width:60ch}
+.grid{grid-template-columns:repeat(3,1fr);gap:5%;margin-top:4vw}
+article{border-top:1px solid #bfbfaf;padding-top:26px}
+svg{width:54px;height:54px;stroke:#927341;stroke-width:1.4;fill:none;margin-bottom:16px}
+.dark,footer{background:#18382f;color:#faf8f1}
+details{border-top:1px solid #87988d;padding:19px 0}
+summary{display:flex;justify-content:space-between;cursor:pointer;font:25px Georgia}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+'}details[open] summary:after{content:'−'}
+.price{color:#f3d8a2;margin-bottom:32px}
+li{margin-bottom:7px}
+ul{padding-left:20px}
+.rate{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff30;padding:9px 0}
+#contact{background:#edece2}
+.form-grid{grid-template-columns:1fr 1fr;gap:20px}
+label{font-size:14px;font-weight:bold;min-width:0}
+input,textarea,select{display:block;width:100%;margin-top:6px;background:#faf8f1;border:1px solid #b6bcb0;padding:13px;color:inherit;font:16px Arial;border-radius:2px}
+.span-2{grid-column:1/-1}
+iframe{width:100%;height:180px;border:0;margin-top:16px}
+#menu{display:none}
+@media(max-width:950px){
+header{gap:12px;position:relative}
+#menu{display:block;background:none;border:none;font:16px Arial;color:inherit;padding:10px}
+nav{display:none;position:absolute;top:100%;background:#faf8f1;left:0;width:100%;padding:24px;z-index:1}
+nav.open{display:flex;flex-direction:column}
+.split,.grid{grid-template-columns:1fr;gap:28px}
+section{padding:60px 7%}
+.grid{margin-top:32px}
+footer{flex-wrap:wrap}
+}
+@media(max-width:700px){
+.hero{min-height:610px;padding:0 6% 42px;justify-content:flex-end;background:linear-gradient(transparent 30%,#081912ed 93%),url(meadow.webp) 87% top/auto 100%}
+h1{font-size:11.5vw;margin:16px 0 10px}
+.hero p{font-size:5vw;margin-bottom:26px}
+.row{gap:18px;font-size:14px;flex-wrap:wrap}
+.btn{padding:14px 16px;gap:14px}
+.form-grid{grid-template-columns:1fr}
+footer{gap:18px}
+}
+</style></head>
+<body id="top">
+<header><a class="brand" href="#top">High Pointe Farm</a>
+<button id="menu" aria-controls="links" aria-expanded="false">Menu ☰</button>
+<nav id="links"><a href="#home">The farm</a><a href="#care">Horse care</a><a href="#fees">Boarding</a><a href="#trainer-policy">Trainers</a><a class="btn" href="#contact">Schedule a visit</a></nav></header>
+<main>
+<section class="hero">
+<small>Maple Plain, Minnesota</small>
+<h1>High Pointe Farm</h1>
+<p>Eventing, Dressage &amp; Hunter Jumper</p>
+<div class="row"><a class="btn" href="#fees">Explore boarding</a><a href="#contact">Schedule a visit ↗</a></div>
+</section>
+<section id="home">
+<div class="split"><div><small>The farm</small><h2>At home in the barn</h2></div>
+<div id="ideal-boarders"><p>On a Minnesota winter morning, you can walk straight from your horse’s stall into the heated arena. In summer, take your ride outside to the cross-country field or the nearby Baker Park horse trails.</p>
+<p>Our 22-stall barn in Maple Plain welcomes junior competitors, adult amateurs and first-time horse owners. We especially love seeing young riders find their confidence around horses.</p></div></div>
+<div class="grid" id="environment">
+<article><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M3 25L12 10 30 3 48 10 57 25 M8 20V54H52V20 M18 54V29H42V54 M18 29L42 54 M42 29L18 54 M26 14H34V22H26Z"/></svg><h3>The barn</h3><p>Heated barn with 10 × 12 ft stalls, a large tack room, on-site laundry and an indoor wash stall with hot and cold water.</p></article>
+<article><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M9 54V8H15V54 M45 54V8H51V54 M15 22H45V26H15Z M15 38H45V42H15Z M3 54H57 M21 22L25 26 M33 22L37 26 M21 38L25 42 M33 38L37 42"/></svg><h3>Riding spaces</h3><p>A 70 × 120 ft heated indoor arena connects to the barn. Outside, ride in the 100 × 200 ft arena or on our four-acre cross-country field.</p></article>
+<article><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M2 35Q20 18 58 40 M32 30Q46 20 58 24 M18 25A11 11 0 1 1 40 23 M4 40L56 48 M4 47L56 55 M10 36V54 M30 39V57 M50 42V59"/></svg><h3>Pasture & turnout</h3><p>Six acres of pasture turnout. We offer private, semi-private and herd turnout and consider how horses get along when choosing groups.</p></article>
+</div></section>
+<section class="split dark" id="fees">
+<div><small>Boarding</small><h2>Full-service board</h2><div class="price">$1,500 per month</div><p>Board includes daily care and use of all riding facilities.</p><a class="btn" href="#contact">Ask about availability</a></div>
+<div><details open id="care"><summary>Daily horse care</summary>
+<ul><li>Stall cleaning and daily wellness checks</li><li>Premium hay, twice-daily grain and supplements you provide</li><li>Daily turnout when weather permits</li><li>Blanketing, boots, fly masks and seasonal care</li><li>Updates on your horse and coordination with your vet and farrier as needed</li></ul></details>
+<details id="trainer-policy"><summary>Working with a trainer</summary><p>You’re welcome to bring your own trainer with prior farm approval. Trainers must provide proof of liability insurance, sign our trainer agreement and follow barn safety standards.</p><p>Looking for a trainer? We can introduce you to local eventing, dressage and hunter/jumper trainers.</p></details>
+<details><summary>Additional services &amp; fees</summary>
+<div class="rate">Lesson arena fee<span>$10</span></div>
+<div class="rate">Haul-in fee<span>$30</span></div>
+<div class="rate">Body clipping<span>$150</span></div>
+<div class="rate">Holding for vet/farrier<span>$25</span></div>
+<div class="rate">Trailer parking<span>$10/month</span></div>
+<div class="rate">Tack cleaning<span>$35</span></div>
+<div class="rate">Day stall<span>$40</span></div>
+<div class="rate">Overnight stall<span>$50</span></div>
+</details></div></section>
+<section class="split" id="contact">
+<div><small>Get in touch</small><h2>Schedule a visit</h2>
+<p>Tell us about your horse and when you’d like to come by. We’ll be in touch to arrange a tour.</p>
+<p>Katie Nelson, Owner · <a href="tel:+16127518861">612-751-8861</a><br>Anne Geyer, Barn Manager · <a href="tel:+19523787436">952-378-7436</a></p>
+<a href="https://www.google.com/maps?q=4650+Maple+Street+Maple+Plain+MN+55359">4650 Maple Street, Maple Plain, MN 55359 ↗</a>
+<iframe
+                title="High Pointe Farm Map"
+                src="https://www.google.com/maps?q=4650%20Maple%20Street%20Maple%20Plain%20MN%2055359&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe></div>
+<form class="form" name="boarding-inquiry" method="POST" data-netlify="true">
             <input type="hidden" name="form-name" value="boarding-inquiry">
 
             <div class="form-grid">
@@ -719,41 +161,23 @@
               <button type="submit" class="btn">Submit Inquiry</button>
             </div>
           </form>
-
-          <div class="card map-card">
-            <h3>Maple Plain location</h3>
-            <p>
-              High Pointe Farm is conveniently located in Maple Plain, with easy access for riders throughout the west metro and close proximity to Baker Park horse trails.
-            </p>
-
-            <div class="map-embed">
-              <iframe
-                title="High Pointe Farm Map"
-                src="https://www.google.com/maps?q=4650%20Maple%20Street%20Maple%20Plain%20MN%2055359&output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-              </iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <div class="footer-name">High Pointe Farm</div>
-        <div class="footer-sub">Eventing • Dressage • Hunter/Jumper</div>
-      </div>
-      <div class="footer-links">
-        <a href="#care">Horse Care</a>
-        <a href="#environment">Riding Environment</a>
-        <a href="#fees">Boarding</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-    <div class="container footer-bottom">© 2026 High Pointe Farm. All rights reserved.</div>
-  </footer>
-</body>
-</html>
+</section></main>
+<footer><a class="brand" href="#top">High Pointe Farm</a><span>© 2026 High Pointe Farm</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const toggle=document.querySelector('#menu'),nav=document.querySelector('nav');
+function showMenu(open){
+ nav.classList.toggle('open',open);
+ toggle.setAttribute('aria-expanded',open);
+ toggle.textContent=open?'Close ×':'Menu ☰';
+}
+toggle.onclick=()=>showMenu(!nav.classList.contains('open'));
+nav.onclick=()=>showMenu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){showMenu(false);toggle.focus()}});
+function reveal(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target instanceof HTMLDetailsElement){target.open=true;target.scrollIntoView()}
+}
+window.addEventListener('hashchange',reveal);
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{const el=document.getElementById(a.hash.slice(1));if(el instanceof HTMLDetailsElement)el.open=true});
+reveal();
+</script></body></html>
